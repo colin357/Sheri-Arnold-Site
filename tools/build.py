@@ -220,7 +220,7 @@ def person_ld(k, full=False):
     if k in LOS:
         u = f'{SITE}/team/{LOS[k]["slug"]}/'; d.update({'@id': u + '#person', 'url': u})
         if full: d.update(telephone='+1-' + LOS[k]['phone'], email=LOS[k]['email'], identifier={'@type': 'PropertyValue', 'propertyID': 'NMLS', 'value': LOS[k]['nmls']},
-            areaServed=[{'@type': 'State', 'name': STATES[s]} for s in LOS[k]['states'] if s != 'NY'],
+            areaServed=[{'@type': 'State', 'name': STATES[s]} for s in LOS[k]['states']],
             sameAs=[f'https://www.fairway.com/lo/{LOS[k]["fslug"]}-{LOS[k]["nmls"]}'] + (['https://www.linkedin.com/in/sheri-arnold-rates', 'https://www.facebook.com/SheriArnoldRates', 'https://www.instagram.com/SherBearArnold', 'https://twitter.com/SheriArnoldMtgs', 'https://www.experience.com/reviews/sheri-arnold'] if k == 'sheri' else []))
     return d
 for k, l in LOS.items(): l['fslug'] = l['slug']
@@ -257,7 +257,7 @@ for k, l in LOS.items():
     where = f'{n} states' if n > 4 else join(full)
     focus, urls = FOCUS[k]
     bio = [re.sub(r'\s*Licensed in 34 states, she', ' She', x) for x in p['bio']]   # the state list below is the current one
-    faq = [(f'What states is {l["name"]} licensed in?', f'{l["name"]} is licensed in {join(full)}.' + (' Applications for New York properties are not accepted through this site.' if 'NY' in l['states'] else '')),
+    faq = [(f'What states is {l["name"]} licensed in?', f'{l["name"]} is licensed in {join(full)}.'),
            (f'What is {l["name"]}\'s NMLS number?', f'{l["name"]}\'s NMLS number is {l["nmls"]}. Fairway\'s company NMLS number is 2289. You can verify both on [NMLS Consumer Access](https://www.nmlsconsumeraccess.org).'),
            (f'How do I start a mortgage application with {first}?', f'Use the Apply with {first} button on this page, or call {l["phone"]}.')]
     main = (f'<h2>About {first}</h2>' + ''.join(f'<p>{x}</p>' for x in bio) if bio else '')
@@ -303,7 +303,7 @@ GROUPS = [
  ('Working with us', [
   ('What is The Way Home Group?', 'The Way Home Group is a mortgage team at Fairway Home Mortgage, led by Sheri Arnold and Chris Catania. It has 23 people and offices in Carlsbad, Las Vegas, Loudon and Mountlake Terrace.'),
   ('Is The Way Home Group a lender or a broker?', 'We are a team within Fairway Independent Mortgage Corporation, a mortgage lender doing business as Fairway Home Mortgage, NMLS #2289.'),
-  ('What states can you lend in?', 'Our loan officers are licensed in many states, and each one is licensed in different places. Choose Apply now and select a state to see who can help. We do not accept applications for New York properties through this site.'),
+  ('What states can you lend in?', 'Our loan officers are licensed in many states, and each one is licensed in different places. Choose Apply now and select a state to see who can help.'),
   ('When can I reach a loan officer?', 'The Carlsbad office is open Monday to Friday, 8am to 5pm. Loan officers are reachable by call or text after hours.'),
   ('What happens after closing?', 'We review your mortgage with you every year. We look at rates, equity and your goals, and tell you honestly if the best move is to do nothing.')]),
  ('Buying a home', [
