@@ -121,14 +121,55 @@
   $('#qPrev').addEventListener('click', () => showQ(qi - 1));
   $('#qNext').addEventListener('click', () => showQ(qi + 1));
 
-  /* contact form -> email draft (static site, no backend) */
-  $('#contactForm').addEventListener('submit', e => {
+  /* apply flow: goal -> loan officer -> that officer's secure Fairway application */
+  const ap = $('#apply');
+  const los = $$('#apLos li');
+  let goal = '', goalText = '';
+  const apStep = n => {
+    $$('.ap-step', ap).forEach(s => { s.hidden = +s.dataset.step !== n; });
+    ap.dataset.step = n;
+    $('#apNum').textContent = n;
+    $('#apFill').style.width = `${n / 3 * 100}%`;
+    $('#apBack').hidden = n === 1;
+    ap.setAttribute('aria-labelledby', `ap-h${n}`);
+    ap.scrollTop = 0;
+    $(`#ap-h${n}`).focus({ preventScroll: true });
+  };
+  const pick = lo => {
+    const d = lo.dataset, first = d.name.split(' ')[0];
+    $('#apImg').src = $('img', lo).getAttribute('src');
+    $('#apName').textContent = d.name;
+    $('#apGoal').textContent = goalText;
+    $('#apFirst').textContent = first;
+    $('#apVa').hidden = goal !== 'va';
+    $('#apGo').href = d.url;
+    $('#apCall').href = `tel:+1${d.phone.replace(/-/g, '')}`;
+    $('#apMail').href = `mailto:${d.email}?subject=${encodeURIComponent(`Mortgage question: ${goalText}`)}`;
+    apStep(3);
+  };
+  $$('[data-apply]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    const f = new FormData(e.target);
-    const subject = `Website inquiry: ${f.get('goal')}`;
-    const body = `Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nLooking to: ${f.get('goal')}\n\n${f.get('story')}`;
-    window.location.href = `mailto:${f.get('to')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
+    ap.showModal();
+    apStep(1);
+  }));
+  $$('.ap-goal', ap).forEach(b => b.addEventListener('click', () => {
+    goal = b.dataset.goal;
+    goalText = b.textContent;
+    $$('.ap-goal', ap).forEach(x => x.classList.toggle('is-on', x === b));
+    const match = li => ($('.ap-lo', li).dataset.goals || '').split(' ').includes(goal);
+    los.forEach(li => {
+      const lo = $('.ap-lo', li), why = $('.ap-why', li);
+      why.dataset.role = why.dataset.role || why.textContent;
+      lo.classList.toggle('is-match', match(li));
+      why.textContent = match(li) ? lo.dataset.why : why.dataset.role;
+    });
+    $('#apLos').append(...los.filter(match), ...los.filter(li => !match(li)));
+    apStep(2);
+  }));
+  $$('.ap-lo', ap).forEach(b => b.addEventListener('click', () => pick(b)));
+  $('#apAny').addEventListener('click', () => pick($('.ap-lo[data-name="Sheri Arnold"]')));
+  $('#apBack').addEventListener('click', () => apStep(+ap.dataset.step - 1));
+  ap.addEventListener('click', e => { if (e.target === ap) ap.close(); });
 
   /* team bios */
   $$('[data-bio]').forEach(btn => btn.addEventListener('click', () => {

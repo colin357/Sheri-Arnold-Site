@@ -31,10 +31,10 @@
         <li><a href="#serve">Military</a></li>
         <li><a href="#calculator">Calculator</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li class="nav-apply"><a href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener">Apply</a></li>
+        <li class="nav-apply"><a href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener" data-apply>Apply now</a></li>
       </ul>
     </nav>
-    <a class="btn btn-sun header-cta" href="#contact">Talk to us</a>
+    <a class="btn btn-sun header-cta" href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener" data-apply>Apply now</a>
   </div>
 </header>
 
@@ -51,7 +51,7 @@
         </h1>
         <p class="hero-sub">We're the Way Home Group at Fairway Home Mortgage: a Carlsbad-based team of loan officers and support staff who build a plan around every loan, then review it with you every year after closing.</p>
         <div class="hero-actions">
-          <a class="btn btn-sun" href="#contact">Start a conversation</a>
+          <a class="btn btn-sun" href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener" data-apply>Apply now</a>
           <a class="btn btn-ghost" href="#team">Meet the team <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
@@ -822,13 +822,15 @@
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="wrap contact-grid">
-      <div class="contact-info">
+      <div class="contact-lead">
         <h2 class="h2 contact-title">Let's find your <em>way home</em>.</h2>
         <a class="big-phone" href="tel:+17605393335">760&nbsp;539&nbsp;3335</a>
+        <div><a class="btn btn-sun" href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener" data-apply>Apply now</a></div>
+      </div>
+      <div class="contact-info">
         <dl class="contact-dl">
           <div><dt>Visit</dt><dd>2888 Loker Ave. E., Suite 206<br>Carlsbad, CA 92010</dd></div>
           <div><dt>Hours</dt><dd>Mon to Fri, 8am to 5pm<br>Loan officers available 24/7</dd></div>
-          <div><dt>Apply online</dt><dd><a href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener">Start an application</a></dd></div>
           <div><dt>Book a time</dt><dd><a href="https://calendly.com/sheriarnold-loans" target="_blank" rel="noopener">Schedule a consultation</a></dd></div>
         </dl>
         <ul class="social">
@@ -838,46 +840,6 @@
           <li><a href="https://twitter.com/SheriArnoldMtgs" target="_blank" rel="noopener">X</a></li>
         </ul>
       </div>
-      <form class="contact-form" id="contactForm">
-        <p class="form-intro">Tell us a little about what you're planning and we'll be in touch, usually the same day.</p>
-        <label><span>Name</span><input name="name" autocomplete="name" required></label>
-        <div class="two">
-          <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
-          <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-        </div>
-        <div class="two">
-          <label><span>I'm looking to</span>
-            <select name="goal">
-              <option>Buy my first home</option>
-              <option>Buy my next home</option>
-              <option>Refinance</option>
-              <option>Use my VA benefit</option>
-              <option>Finance an investment property</option>
-              <option>Just talk it through</option>
-            </select>
-          </label>
-          <label><span>I'd like to talk to</span>
-            <select name="to" id="contactTo">
-              <option value="sheri.arnold@fairwaymc.com">Whoever's available</option>
-              <option value="sheri.arnold@fairwaymc.com">Sheri Arnold</option>
-              <option value="chris.catania@fairwaymc.com">Chris Catania</option>
-              <option value="bonita.bischoff@fairwaymc.com">Bonita Bischoff</option>
-              <option value="aaron.hultin@fairwaymc.com">Aaron Hultin</option>
-              <option value="cathyb@fairwaymc.com">Cathy Fitzpatrick</option>
-              <option value="lacosta@fairwaymc.com">Leonard Acosta</option>
-              <option value="raquel.alvarez@fairwaymc.com">Raquel Alvarez</option>
-              <option value="ashley.cox@fairwaymc.com">Ashley Cox</option>
-              <option value="michael.rodriguez@fairwaymc.com">Michael Rodriguez</option>
-              <option value="haley.wheat@fairwaymc.com">Haley Wheat</option>
-              <option value="tommy.mangione@fairwaymc.com">Tommy Mangione</option>
-              <option value="michela.griffin@home.com">Michela Griffin</option>
-              <option value="christy.austin@fairwaymc.com">Christy Austin</option>
-            </select>
-          </label>
-        </div>
-        <label><span>Your story</span><textarea name="story" rows="4"></textarea></label>
-        <button class="btn btn-sun btn-block" type="submit">Send</button>
-      </form>
     </div>
   </section>
 </main>
@@ -908,6 +870,100 @@
     </div>
   </div>
 </footer>
+
+<!-- APPLY FLOW -->
+<dialog class="apply" id="apply" aria-labelledby="ap-h1">
+  <form method="dialog"><button class="bio-close" aria-label="Close">&times;</button></form>
+  <div class="ap-top">
+    <button type="button" class="ap-back" id="apBack" hidden><span aria-hidden="true">&larr;</span> Back</button>
+    <p class="ap-count">Step <b id="apNum">1</b> of 3</p>
+    <div class="ap-bar" aria-hidden="true"><span id="apFill"></span></div>
+  </div>
+  <section class="ap-step" data-step="1">
+    <h2 id="ap-h1" tabindex="-1">What would you like to do?</h2>
+    <div class="ap-goals">
+        <button type="button" class="ap-goal" data-goal="first">Buy my first home</button>
+        <button type="button" class="ap-goal" data-goal="next">Buy my next home</button>
+        <button type="button" class="ap-goal" data-goal="refi">Refinance</button>
+        <button type="button" class="ap-goal" data-goal="va">Use my VA benefit</button>
+        <button type="button" class="ap-goal" data-goal="invest">Finance an investment property</button>
+        <button type="button" class="ap-goal" data-goal="retire">Explore a reverse mortgage</button>
+        <button type="button" class="ap-goal" data-goal="unsure">I'm not sure yet</button>
+    </div>
+  </section>
+  <section class="ap-step" data-step="2" hidden>
+    <h2 id="ap-h2" tabindex="-1">Who would you like to work with?</h2>
+    <p class="ap-sub">Already talking with someone? Pick them. If not, we'll point you in the right direction.</p>
+    <button type="button" class="ap-any" id="apAny"><b>No preference</b><span>Start with Sheri Arnold's team</span></button>
+    <ul class="ap-los" id="apLos">
+          <li><button type="button" class="ap-lo" data-name="Sheri Arnold" data-url="https://fairway.tidalwave.ai/signup/zpu7ry" data-phone="760-889-8791" data-email="sheri.arnold@fairwaymc.com">
+            <img src="assets/team-sheri.jpg" alt="" width="640" height="800" loading="lazy">
+            <span><b>Sheri Arnold</b><span class="ap-why">Co-Founder &amp; Area Manager</span><span>Carlsbad, CA · NMLS #311417</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Chris Catania" data-url="https://fairway.tidalwave.ai/signup/8o48bh" data-phone="760-468-3923" data-email="chris.catania@fairwaymc.com">
+            <img src="assets/team-chris.jpg" alt="" width="640" height="800" loading="lazy">
+            <span><b>Chris Catania</b><span class="ap-why">Co-Founder &amp; Area Manager</span><span>Carlsbad, CA · NMLS #971555</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Aaron Hultin" data-url="https://fairway.tidalwave.ai/signup/pa3oi0" data-phone="760-271-1179" data-email="aaron.hultin@fairwaymc.com" data-goals="first" data-why="Affordable lending specialist">
+            <img src="assets/team-aaron.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Aaron Hultin</b><span class="ap-why">Branch Affordable Lending Specialist</span><span>Carlsbad, CA · NMLS #223045</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Ashley Cox" data-url="https://fairway.tidalwave.ai/signup/zpu7ry" data-phone="612-719-9830" data-email="ashley.cox@fairwaymc.com">
+            <img src="assets/team-ashley.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Ashley Cox</b><span class="ap-why">Loan Officer &amp; Loan Production Partner</span><span>Carlsbad, CA · NMLS #1038925</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Bonita Bischoff" data-url="https://fairway.tidalwave.ai/signup/93kqnv" data-phone="760-715-8861" data-email="bonita.bischoff@fairwaymc.com" data-goals="va" data-why="Navy veteran">
+            <img src="assets/team-bonita.jpg" alt="" width="640" height="800" loading="lazy">
+            <span><b>Bonita Bischoff</b><span class="ap-why">Loan Officer</span><span>Carlsbad, CA · NMLS #388490</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Cathy Fitzpatrick" data-url="https://mobile.fairwaynow.com/homehub/signup/cj.fitzpatrick@fairwaymc.com?from_mobile_share=true" data-phone="760-473-0109" data-email="cathyb@fairwaymc.com" data-goals="retire" data-why="Retirement mortgage specialist">
+            <img src="assets/team-cathy.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Cathy Fitzpatrick</b><span class="ap-why">Retirement Mortgage Specialist</span><span>Carlsbad, CA · NMLS #243921</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Leonard Acosta" data-url="https://fairway.tidalwave.ai/signup/mc94yb" data-phone="310-489-7889" data-email="lacosta@fairwaymc.com">
+            <img src="assets/team-leonard.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Leonard Acosta</b><span class="ap-why">Sr. Mortgage Consultant</span><span>Carlsbad, CA · NMLS #170689</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Raquel Alvarez" data-url="https://fairway.tidalwave.ai/signup/pmimbu" data-phone="619-750-2461" data-email="raquel.alvarez@fairwaymc.com">
+            <img src="assets/team-raquel.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Raquel Alvarez</b><span class="ap-why">Loan Officer</span><span>Carlsbad, CA · NMLS #1539510</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Michael Rodriguez" data-url="https://mobile.fairwaynow.com/homehub/signup/michael.rodriguez@fairwaymc.com?from_mobile_share=true" data-phone="702-845-5778" data-email="michael.rodriguez@fairwaymc.com">
+            <img src="assets/team-michael.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Michael Rodriguez</b><span class="ap-why">Sr. Mortgage Consultant</span><span>Las Vegas, NV · NMLS #391049</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Haley Wheat" data-url="https://mobile.fairwaynow.com/dr/c/g3bd4" data-phone="702-875-3106" data-email="haley.wheat@fairwaymc.com">
+            <img src="assets/team-haley.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Haley Wheat</b><span class="ap-why">Loan Officer</span><span>Las Vegas, NV · NMLS #1962086</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Tommy Mangione" data-url="https://mobile.fairwaynow.com/homehub/signup/tommy.mangione@fairwaymc.com?from_mobile_share=true" data-phone="702-232-2843" data-email="tommy.mangione@fairwaymc.com">
+            <img src="assets/team-tommy.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Tommy Mangione</b><span class="ap-why">Mortgage Consultant</span><span>Las Vegas, NV · NMLS #2786445</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Michela Griffin" data-url="https://fairway.tidalwave.ai/signup/s46601" data-phone="858-354-0669" data-email="michela.griffin@home.com" data-goals="va retire" data-why="VA, relocation &amp; reverse specialist">
+            <img src="assets/team-michela.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Michela Griffin</b><span class="ap-why">Loan Officer, VA, Relocation &amp; Reverse Specialist</span><span>Loudon, TN · NMLS #847759</span></span>
+          </button></li>
+          <li><button type="button" class="ap-lo" data-name="Christy Austin" data-url="https://fairway.tidalwave.ai/signup/6e0v4h" data-phone="949-482-8888" data-email="christy.austin@fairwaymc.com">
+            <img src="assets/team-christy.jpg" alt="" width="320" height="400" loading="lazy">
+            <span><b>Christy Austin</b><span class="ap-why">Loan Officer</span><span>Mountlake Terrace, WA · NMLS #1292097</span></span>
+          </button></li>
+    </ul>
+  </section>
+  <section class="ap-step" data-step="3" hidden>
+    <h2 id="ap-h3" tabindex="-1">You're ready to apply.</h2>
+    <div class="ap-pick"><img id="apImg" src="assets/team-sheri.jpg" alt="" width="640" height="800"><p><b id="apName">Sheri Arnold</b><span id="apGoal"></span></p></div>
+    <p class="ap-sub">Your application opens on Fairway's secure site in a new tab. These are handy to have nearby:</p>
+    <ul class="ap-list">
+      <li>Photo ID and Social Security number</li>
+      <li>Recent pay stubs and W-2s, or tax returns if you're self-employed</li>
+      <li>Recent bank statements</li>
+      <li id="apVa" hidden>Certificate of Eligibility or DD-214, if you have it</li>
+    </ul>
+    <a class="btn btn-sun btn-block" id="apGo" href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener">Continue to application</a>
+    <p class="ap-alt">Have a question first? <a id="apCall" href="tel:+17608898791">Call</a> or <a id="apMail" href="mailto:sheri.arnold@fairwaymc.com">email</a> <span id="apFirst">Sheri</span>.</p>
+  </section>
+</dialog>
 
 <script src="script.js"></script>
 </body>
