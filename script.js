@@ -121,7 +121,7 @@
   $('#qPrev').addEventListener('click', () => showQ(qi - 1));
   $('#qNext').addEventListener('click', () => showQ(qi + 1));
 
-  /* apply flow: goal -> loan officer -> that officer's secure Fairway application */
+  /* apply flow: goal -> state -> licensed loan officer -> that officer's secure Fairway application */
   const ap = $('#apply');
   const los = $$('#apLos li');
   let goal = '', goalText = '';
@@ -135,16 +135,51 @@
     ap.scrollTop = 0;
     $(`#ap-h${n}`).focus({ preventScroll: true });
   };
+  /* loan officers licensed in the chosen state: specialists first, then the local office */
+  const stateSel = $('#apState');
+  const SHORT = 4;
+  const showLos = all => {
+    const st = stateSel.value, name = stateSel.selectedOptions[0].textContent;
+    const has = (li, key, v) => ($('.ap-lo', li).dataset[key] || '').split(' ').includes(v);
+    // footer disclosure: no New York applications through this site
+    const list = !st || st === 'NY' ? [] : los.filter(li => has(li, 'states', st));
+    const rank = li => (has(li, 'goals', goal) ? 0 : 2) + ($('.ap-lo', li).dataset.office === st ? 0 : 1);
+    list.sort((a, b) => rank(a) - rank(b));
+    los.forEach(li => {
+      const lo = $('.ap-lo', li), why = $('.ap-why', li), on = has(li, 'goals', goal);
+      why.dataset.role = why.dataset.role || why.textContent;
+      lo.classList.toggle('is-match', on);
+      why.textContent = on ? lo.dataset.why : why.dataset.role;
+      li.hidden = true;
+    });
+    const cut = !all && list.length > SHORT + 1;
+    list.forEach((li, i) => { li.hidden = cut && i >= SHORT; });
+    $('#apLos').append(...list);
+    $('#apLos').hidden = !list.length;
+    $('#apFound').textContent = !list.length ? '' : list.length === 1 ? `Your loan officer for ${name}` : `Choose from ${list.length} loan officers licensed in ${name}`;
+    $('#apMore').hidden = !cut;
+    $('#apMore').textContent = `Show all ${list.length}`;
+    $('#apAny').hidden = list.length < 2 || !list.some(li => $('.ap-lo', li).dataset.name === 'Sheri Arnold');
+    $('#apNone').hidden = !st || list.length > 0;
+    $('#apNoneText').textContent = st === 'NY' ? "We can't take New York applications through this site." : `We can't match you online for ${name} yet.`;
+  };
+  stateSel.addEventListener('change', () => showLos());
+  $('#apMore').addEventListener('click', () => {
+    showLos(true);
+    const next = $$('#apLos li:not([hidden]) .ap-lo')[SHORT];
+    if (next) next.focus();
+  });
   const pick = lo => {
+    const place = stateSel.selectedOptions[0].textContent;
     const d = lo.dataset, first = d.name.split(' ')[0];
     $('#apImg').src = $('img', lo).getAttribute('src');
     $('#apName').textContent = d.name;
-    $('#apGoal').textContent = goalText;
+    $('#apGoal').textContent = `${goalText} · ${place}`;
     $('#apFirst').textContent = first;
     $('#apVa').hidden = goal !== 'va';
     $('#apGo').href = d.url;
     $('#apCall').href = `tel:+1${d.phone.replace(/-/g, '')}`;
-    $('#apMail').href = `mailto:${d.email}?subject=${encodeURIComponent(`Mortgage question: ${goalText}`)}`;
+    $('#apMail').href = `mailto:${d.email}?subject=${encodeURIComponent(`Mortgage question: ${goalText} (${place})`)}`;
     apStep(3);
   };
   $$('[data-apply]').forEach(a => a.addEventListener('click', e => {
@@ -156,14 +191,7 @@
     goal = b.dataset.goal;
     goalText = b.textContent;
     $$('.ap-goal', ap).forEach(x => x.classList.toggle('is-on', x === b));
-    const match = li => ($('.ap-lo', li).dataset.goals || '').split(' ').includes(goal);
-    los.forEach(li => {
-      const lo = $('.ap-lo', li), why = $('.ap-why', li);
-      why.dataset.role = why.dataset.role || why.textContent;
-      lo.classList.toggle('is-match', match(li));
-      why.textContent = match(li) ? lo.dataset.why : why.dataset.role;
-    });
-    $('#apLos').append(...los.filter(match), ...los.filter(li => !match(li)));
+    showLos();
     apStep(2);
   }));
   $$('.ap-lo', ap).forEach(b => b.addEventListener('click', () => pick(b)));
