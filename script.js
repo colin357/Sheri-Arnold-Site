@@ -70,13 +70,19 @@
   cycleIO.observe($('#approach'));
 
   /* loan filters */
-  $$('.chip').forEach(chip => chip.addEventListener('click', () => {
-    $$('.chip').forEach(c => c.classList.toggle('is-on', c === chip));
+  const bindFilter = (scope, items, onPick) => $$('.chip', scope).forEach(chip => chip.addEventListener('click', () => {
+    $$('.chip', scope).forEach(c => c.classList.toggle('is-on', c === chip));
     const f = chip.dataset.filter;
-    $$('.loan-list li').forEach(li => {
-      li.classList.toggle('is-hidden', f !== 'all' && !li.dataset.tags.split(' ').includes(f));
-    });
+    items.forEach(li => li.classList.toggle('is-hidden', f !== 'all' && !li.dataset.tags.split(' ').includes(f)));
+    if (onPick) onPick(chip);
   }));
+  bindFilter($('#loans'), $$('.loan-list li'));
+
+  /* team filters */
+  bindFilter($('#team'), $$('#crew li'), chip => {
+    $$('#team .chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+    $('#crewNote').textContent = chip.dataset.note;
+  });
 
   /* calculator */
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
