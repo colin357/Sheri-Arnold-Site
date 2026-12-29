@@ -121,6 +121,117 @@
   $('#qPrev').addEventListener('click', () => showQ(qi - 1));
   $('#qNext').addEventListener('click', () => showQ(qi + 1));
 
+  /* searchable dropdown: upgrades any <select data-search="placeholder">, which keeps the value */
+  $$('select[data-search]').forEach(sel => {
+    const id = sel.id, opts = [...sel.options].filter(o => o.value);
+    const box = document.createElement('div');
+    box.className = 'ss';
+    box.innerHTML = `<div class="ss-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+      <input id="${id}-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <ul class="ss-list" id="${id}-list" role="listbox" hidden></ul>`;
+    sel.after(box);
+    sel.hidden = true;
+    const input = $('input', box), list = $('ul', box), label = $(`label[for="${id}"]`);
+    input.placeholder = sel.dataset.search;
+    if (label) { label.htmlFor = input.id; list.setAttribute('aria-label', label.textContent); }
+    let items = [], at = -1;
+    const chosen = () => (sel.value ? sel.selectedOptions[0].textContent : '');
+    const setActive = i => {
+      at = i;
+      items.forEach((li, n) => li.classList.toggle('is-active', n === i));
+      if (items[i]) {
+        input.setAttribute('aria-activedescendant', items[i].id);
+        // scroll the list only, never the page or dialog around it
+        const li = items[i].getBoundingClientRect(), l = list.getBoundingClientRect();
+        if (li.top < l.top) list.scrollTop -= l.top - li.top + 6;
+        else if (li.bottom > l.bottom) list.scrollTop += li.bottom - l.bottom + 6;
+      } else input.removeAttribute('aria-activedescendant');
+    };
+    const render = q => {
+      q = q.trim().toLowerCase();
+      // best first: exact abbreviation, then name starts with, then any later word starts with
+      const score = o => {
+        const n = o.textContent.toLowerCase();
+        if (!q) return 0;
+        if (o.value.toLowerCase() === q) return 1;
+        return n.startsWith(q) ? 2 : n.includes(` ${q}`) ? 3 : 9;
+      };
+      const hits = opts.filter(o => score(o) < 9).sort((a, b) => score(a) - score(b));
+      items = hits.map((o, i) => {
+        const li = document.createElement('li'), name = document.createElement('span'), t = o.textContent;
+        const k = !q ? -1 : t.toLowerCase().startsWith(q) ? 0 : t.toLowerCase().indexOf(` ${q}`) + 1 || -1;
+        if (k < 0) name.textContent = t;
+        else {
+          const m = document.createElement('mark');
+          m.textContent = t.slice(k, k + q.length);
+          name.append(t.slice(0, k), m, t.slice(k + q.length));
+        }
+        const abbr = document.createElement('small');
+        abbr.textContent = o.value;
+        abbr.setAttribute('aria-hidden', 'true');
+        li.append(name, abbr);
+        li.id = `${id}-opt-${i}`;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', o.value === sel.value);
+        li.dataset.value = o.value;
+        return li;
+      });
+      list.replaceChildren(...items);
+      if (!items.length) {
+        const li = document.createElement('li');
+        li.className = 'ss-empty';
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-disabled', 'true');
+        li.textContent = sel.dataset.empty || 'No matches';
+        list.append(li);
+      }
+      list.scrollTop = 0;
+      setActive(q ? (items.length ? 0 : -1) : items.findIndex(li => li.dataset.value === sel.value));
+    };
+    const open = () => {
+      if (!list.hidden) return;
+      list.hidden = false;
+      box.classList.add('is-open');
+      input.setAttribute('aria-expanded', 'true');
+      render('');
+      input.select();
+    };
+    const close = () => {
+      list.hidden = true;
+      box.classList.remove('is-open');
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      input.value = chosen();
+    };
+    const choose = li => {
+      sel.value = li.dataset.value;
+      close();
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    input.addEventListener('click', open);
+    input.addEventListener('input', () => { const q = input.value; if (list.hidden) { open(); input.setSelectionRange(q.length, q.length); } render(q); });
+    input.addEventListener('blur', close);
+    input.addEventListener('keydown', e => {
+      const isOpen = !list.hidden;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!isOpen) return open();
+        if (items.length) setActive(e.key === 'ArrowDown' ? (at + 1) % items.length : (at <= 0 ? items.length : at) - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!isOpen) open(); else if (items[at]) choose(items[at]);
+      } else if (e.key === 'Escape' && isOpen) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    });
+    list.addEventListener('mousedown', e => e.preventDefault()); // keep focus in the field
+    list.addEventListener('click', e => { const li = e.target.closest('[data-value]'); if (li) choose(li); });
+    list.addEventListener('mousemove', e => { const i = items.indexOf(e.target.closest('li')); if (i >= 0 && i !== at) setActive(i); });
+    close();
+  });
+
   /* apply flow: goal -> state -> licensed loan officer -> that officer's secure Fairway application */
   const ap = $('#apply');
   const los = $$('#apLos li');
