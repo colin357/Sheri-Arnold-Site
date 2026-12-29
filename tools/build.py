@@ -345,7 +345,7 @@ write('/mortgage-calculator/', title='Mortgage Calculator With Taxes and Insuran
 Property tax varies widely by state and county, and by neighborhood where special assessments apply. Ask for the real figure on any home you are serious about.''') + faq_html(calc_faq) + '<h2>Keep going</h2>' + links([('/loans/30-year-fixed/', '30-year fixed'), ('/loans/15-year-fixed/', '15-year fixed'), ('/guides/closing-costs/', 'Closing costs'), ('/guides/when-to-refinance/', 'When to refinance')]) + '</article></div>',
   wide=True, ld=[faq_ld(calc_faq), {'@type': 'WebApplication', 'name': 'Mortgage calculator', 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any', 'url': SITE + '/mortgage-calculator/', 'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'USD'}, 'publisher': ORGREF}])
 
-write('404.html', title='Page Not Found', name='Not found', h1='This page moved out.', desc='The page you are looking for is not here.', index=False,
+write('/404.html', title='Page Not Found', name='Not found', h1='This page moved out.', desc='The page you are looking for is not here.', index=False,
   answer='The page you were looking for is not here. Try the [loan programs](/loans/), [meet the team](/team/), or go back to the [home page](/).', main='', updated=False)
 
 # ---------- crawl files ----------
