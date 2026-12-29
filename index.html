@@ -131,44 +131,6 @@
         <h2 class="h2 reveal">The people behind your loan.</h2>
         <p class="lede reveal">Led by co-founders Sheri Arnold and Chris Catania, with loan officers and a support staff that's second to none. You'll know every name on your file.</p>
       </div>
-      <div class="leads">
-        <article class="lead reveal">
-          <img class="lead-photo" src="assets/team-sheri.jpg" alt="Sheri Arnold" width="640" height="800" loading="lazy">
-          <div class="lead-body">
-            <h3>Sheri Arnold</h3>
-            <p class="lead-role">Co-Founder &amp; Area Manager<br>NMLS #311417</p>
-            <p class="lead-contact"><a href="tel:+17608898791">760-889-8791</a><a href="mailto:sheri.arnold@fairwaymc.com">sheri.arnold<wbr>@fairwaymc.com</a></p>
-            <div class="lead-actions">
-              <a class="btn btn-sun" href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener" aria-label="Apply with Sheri Arnold">Apply now</a>
-              <button type="button" class="btn btn-ghost" data-bio="bio-sheri" aria-label="Read Sheri Arnold's bio">Read bio</button>
-            </div>
-            <div class="lead-team">
-              <p>On Sheri's team</p>
-              <div class="mates">
-                <button type="button" class="mate" data-bio="bio-ashley"><img src="assets/team-ashley.jpg" alt="" width="320" height="400" loading="lazy">Ashley Cox</button>
-                <button type="button" class="mate" data-bio="bio-amy"><img src="assets/team-amy.jpg" alt="" width="640" height="800" loading="lazy">Amy Kocee</button>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="lead reveal">
-          <img class="lead-photo" src="assets/team-chris.jpg" alt="Chris Catania" width="640" height="800" loading="lazy">
-          <div class="lead-body">
-            <h3>Chris Catania</h3>
-            <p class="lead-role">Co-Founder &amp; Area Manager<br>NMLS #971555</p>
-            <p class="lead-contact"><a href="tel:+17604683923">760-468-3923</a><a href="mailto:chris.catania@fairwaymc.com">chris.catania<wbr>@fairwaymc.com</a></p>
-            <div class="lead-actions">
-              <a class="btn btn-sun" href="https://fairway.tidalwave.ai/signup/8o48bh" target="_blank" rel="noopener" aria-label="Apply with Chris Catania">Apply now</a>
-            </div>
-            <div class="lead-team">
-              <p>On Chris's team</p>
-              <div class="mates">
-                <button type="button" class="mate" data-bio="bio-natasha"><img src="assets/team-natasha.jpg" alt="" width="320" height="400" loading="lazy">Natasha Devine</button>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
       <div class="crew-bar reveal">
         <div class="filters" role="group" aria-label="Filter the team by office">
           <button type="button" class="chip is-on" data-filter="all" data-note="Four offices, one team. Select anyone for their direct line and email." aria-pressed="true">Everyone</button>
@@ -181,6 +143,20 @@
         <p class="crew-note" id="crewNote" aria-live="polite">Four offices, one team. Select anyone for their direct line and email.</p>
       </div>
       <ul class="crew reveal" id="crew">
+        <li data-tags="carlsbad">
+          <button type="button" class="face" data-bio="bio-sheri">
+            <span class="face-photo"><img src="assets/team-sheri.jpg" alt="" width="640" height="800" loading="lazy"></span>
+            <span class="face-name">Sheri <span>Arnold</span></span>
+            <span class="face-role">Co-Founder &amp; Area Manager</span>
+          </button>
+        </li>
+        <li data-tags="carlsbad">
+          <button type="button" class="face" data-bio="bio-chris">
+            <span class="face-photo"><img src="assets/team-chris.jpg" alt="" width="640" height="800" loading="lazy"></span>
+            <span class="face-name">Chris <span>Catania</span></span>
+            <span class="face-role">Co-Founder &amp; Area Manager</span>
+          </button>
+        </li>
         <li data-tags="carlsbad">
           <button type="button" class="face" data-bio="bio-josh">
             <span class="face-photo"><img src="assets/team-josh.jpg" alt="" width="320" height="400" loading="lazy"></span>
@@ -400,6 +376,19 @@
     </div>
   </dialog>
 
+  <dialog class="bio bio-card" id="bio-chris" aria-labelledby="bio-chris-h">
+    <form method="dialog"><button class="bio-close" aria-label="Close">&times;</button></form>
+    <div class="bio-grid">
+      <img src="assets/team-chris.jpg" alt="" width="640" height="800" loading="lazy">
+      <div>
+        <h3 id="bio-chris-h">Chris Catania</h3>
+        <p class="bio-role">Co-Founder &amp; Area Manager · NMLS #971555</p>
+        <p class="bio-lines"><a href="tel:+17604683923">760-468-3923</a><a href="mailto:chris.catania@fairwaymc.com">chris.catania<wbr>@fairwaymc.com</a><span>2888 Loker Ave. E., Suite 206, Carlsbad, CA 92010</span></p>
+        <a class="btn btn-sun" href="https://fairway.tidalwave.ai/signup/8o48bh" target="_blank" rel="noopener">Apply with Chris</a>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="bio bio-card" id="bio-josh" aria-labelledby="bio-josh-h">
     <form method="dialog"><button class="bio-close" aria-label="Close">&times;</button></form>
     <div class="bio-grid">
@@ -419,7 +408,7 @@
       <div>
         <h3 id="bio-ashley-h">Ashley Cox</h3>
         <p class="bio-role">Loan Officer &amp; Loan Production Partner · NMLS #1038925</p>
-        <p class="bio-lines"><a href="tel:+16127199830">612-719-9830</a><a href="mailto:ashley.cox@fairwaymc.com">ashley.cox<wbr>@fairwaymc.com</a><span>2888 Loker Ave. E., Suite 206, Carlsbad, CA 92010</span></p>
+        <p class="bio-lines"><a href="tel:+16127199830">612-719-9830</a><a href="mailto:ashley.cox@fairwaymc.com">ashley.cox<wbr>@fairwaymc.com</a><span>On Sheri's team</span><span>2888 Loker Ave. E., Suite 206, Carlsbad, CA 92010</span></p>
         <a class="btn btn-sun" href="https://fairway.tidalwave.ai/signup/zpu7ry" target="_blank" rel="noopener">Apply with Ashley</a>
       </div>
     </div>
@@ -484,7 +473,7 @@
       <div>
         <h3 id="bio-natasha-h">Natasha Devine</h3>
         <p class="bio-role">Loan Officer Assistant · NMLS #1986141</p>
-        <p class="bio-lines"><a href="tel:+19103786807">910-378-6807</a><a href="mailto:natasha.devine@fairwaymc.com">natasha.devine<wbr>@fairwaymc.com</a><span>2888 Loker Ave. E., Suite 206, Carlsbad, CA 92010</span></p>
+        <p class="bio-lines"><a href="tel:+19103786807">910-378-6807</a><a href="mailto:natasha.devine@fairwaymc.com">natasha.devine<wbr>@fairwaymc.com</a><span>On Chris's team</span><span>2888 Loker Ave. E., Suite 206, Carlsbad, CA 92010</span></p>
         <a class="btn btn-sun" href="https://fairway.tidalwave.ai/signup/8o48bh" target="_blank" rel="noopener">Apply with Natasha</a>
       </div>
     </div>
