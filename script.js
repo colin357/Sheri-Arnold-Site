@@ -46,6 +46,7 @@
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $$('[data-count]').forEach(el => countIO.observe(el));
 
   /* approach cycle */
+  if ($('#approach')) {
   const steps = $$('#steps li');
   const arc = $('#cycleArc');
   const dots = $$('.cycle-dots circle');
@@ -68,6 +69,7 @@
     if (e.isIntersecting) { setStep(active); auto(); } else clearInterval(timer);
   }, { threshold: 0.3 });
   cycleIO.observe($('#approach'));
+  }
 
   /* loan filters */
   const bindFilter = (scope, items, onPick) => $$('.chip', scope).forEach(chip => chip.addEventListener('click', () => {
@@ -76,15 +78,16 @@
     items.forEach(li => li.classList.toggle('is-hidden', f !== 'all' && !li.dataset.tags.split(' ').includes(f)));
     if (onPick) onPick(chip);
   }));
-  bindFilter($('#loans'), $$('.loan-list li'));
+  if ($('#loans')) bindFilter($('#loans'), $$('.loan-list li'));
 
   /* team filters */
-  bindFilter($('#team'), $$('#crew li'), chip => {
+  if ($('#team')) bindFilter($('#team'), $$('#crew li'), chip => {
     $$('#team .chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
     $('#crewNote').textContent = chip.dataset.note;
   });
 
   /* calculator */
+  if ($('#calcForm')) {
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
   const price = $('#price'), down = $('#down'), rate = $('#rate');
   const paint = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
@@ -109,8 +112,10 @@
   };
   $('#calcForm').addEventListener('input', calc);
   calc();
+  }
 
   /* testimonials */
+  if ($('#qPrev')) {
   const qs = $$('.q');
   let qi = 0;
   const showQ = i => {
@@ -120,6 +125,7 @@
   };
   $('#qPrev').addEventListener('click', () => showQ(qi - 1));
   $('#qNext').addEventListener('click', () => showQ(qi + 1));
+  }
 
   /* searchable dropdown: upgrades any <select data-search="placeholder">, which keeps the value */
   $$('select[data-search]').forEach(sel => {
@@ -295,6 +301,9 @@
     e.preventDefault();
     ap.showModal();
     apStep(1);
+    // loan pages already know the goal: data-apply="va" goes straight to the state step
+    const known = a.dataset.apply && $(`.ap-goal[data-goal="${a.dataset.apply}"]`, ap);
+    if (known) known.click();
   }));
   $$('.ap-goal', ap).forEach(b => b.addEventListener('click', () => {
     goal = b.dataset.goal;
