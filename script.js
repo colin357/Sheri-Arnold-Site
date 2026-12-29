@@ -166,10 +166,7 @@
           m.textContent = t.slice(k, k + q.length);
           name.append(t.slice(0, k), m, t.slice(k + q.length));
         }
-        const abbr = document.createElement('small');
-        abbr.textContent = o.value;
-        abbr.setAttribute('aria-hidden', 'true');
-        li.append(name, abbr);
+        li.append(name);
         li.id = `${id}-opt-${i}`;
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', o.value === sel.value);

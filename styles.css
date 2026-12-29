@@ -448,11 +448,10 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .ss-list { list-style: none; margin: 0; padding: 6px; max-height: 268px; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--line); scrollbar-width: thin; }
 .ss-list[hidden] { display: none; }
 .ss-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 8px; line-height: 1.35; cursor: pointer; }
-.ss-list li small { font-size: .85rem; color: var(--muted); }
 .ss-list li mark { background: none; padding: 0; font-weight: 700; color: var(--sun-deep); }
 .ss-list li.is-active { background: var(--paper-2); }
 .ss-list li[aria-selected="true"] { font-weight: 600; }
-.ss-list li[aria-selected="true"] small::before { content: "\2713"; margin-right: 8px; color: var(--sun-deep); font-weight: 700; }
+.ss-list li[aria-selected="true"]::after { content: "\2713"; color: var(--sun-deep); font-weight: 700; }
 .ss-list .ss-empty { color: var(--muted); cursor: default; }
 
 /* ---------- footer ---------- */
