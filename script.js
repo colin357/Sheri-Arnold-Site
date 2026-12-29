@@ -269,6 +269,7 @@
     $('#apMore').textContent = `Show all ${list.length}`;
     $('#apAny').hidden = list.length < 2 || !list.some(li => $('.ap-lo', li).dataset.name === 'Sheri Arnold');
     $('#apNone').hidden = !st || list.length > 0;
+    $('#apHint').hidden = !!st;
     $('#apNoneText').textContent = st === 'NY' ? "We can't take New York applications through this site." : `We can't match you online for ${name} yet.`;
   };
   stateSel.addEventListener('change', () => showLos());
