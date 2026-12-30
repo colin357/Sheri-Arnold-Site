@@ -376,8 +376,6 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .contact { background: var(--ink); color: var(--paper); padding: clamp(80px, 10vw, 140px) 0; }
 .contact-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
 .contact-title { font-size: clamp(2.6rem, 5.6vw, 4.8rem); }
-.big-phone { display: inline-block; font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 4rem); text-decoration: none; color: var(--gold); line-height: 1; margin: 4px 0 40px; border-bottom: 2px solid transparent; transition: border-color .25s; }
-.big-phone:hover { border-color: var(--gold); }
 .contact-info { padding-top: 14px; }
 .contact .btn-sun { background: var(--sun-light); color: var(--ink); }
 .contact .btn-sun:hover { background: #bcc685; }

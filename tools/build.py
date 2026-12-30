@@ -154,7 +154,7 @@ def write(url, *, title, desc, h1, answer, main, name, side='', ld=(), goal='', 
         <nav aria-label="Breadcrumb"><ol class="crumbs">{trail}</ol></nav>
         <h1>{esc(h1)}</h1>
         <p class="pg-answer">{inline(answer)}</p>
-        <div class="hero-actions">{cta if cta is not None else btn(goal) + '<a class="btn btn-ghost" href="tel:+17605393335">Call 760-539-3335</a>'}</div>
+        <div class="hero-actions">{cta if cta is not None else btn(goal) + ('' if url == '/team/' else '<a class="btn btn-ghost" href="/team/">Meet the team</a>')}</div>
       </div>
       {head_extra}
     </div>
@@ -278,16 +278,16 @@ def office_ld(slug):
     d = {'@type': 'FinancialService', '@id': u + '#office', 'name': f'The Way Home Group at Fairway Home Mortgage, {o["city"]}', 'url': u, 'image': SITE + '/assets/team-meeting.jpg',
          'address': {'@type': 'PostalAddress', 'streetAddress': o['street'], 'addressLocality': o['city'], 'addressRegion': o['st'], 'postalCode': o['zip'], 'addressCountry': 'US'},
          'areaServed': {'@type': 'AdministrativeArea', 'name': f'{o["county"]}, {o["state"]}'}, 'parentOrganization': ORGREF}
-    if slug == 'carlsbad-ca': d.update(telephone='+1-760-539-3335', openingHours='Mo-Fr 08:00-17:00')
+    if slug == 'carlsbad-ca': d.update(openingHours='Mo-Fr 08:00-17:00')
     return d
 for slug, o in OFFICES.items():
     staff = [k for k in LOS if office_of(BY[k]) == slug]
-    faq = [(f'Where is The Way Home Group\'s {o["city"]} office?', f'{o["street"]}, {o["city"]}, {o["st"]} {o["zip"]}. Please call ahead for an appointment.'),
+    faq = [(f'Where is The Way Home Group\'s {o["city"]} office?', f'{o["street"]}, {o["city"]}, {o["st"]} {o["zip"]}. Please contact a loan officer ahead of time for an appointment.'),
            (f'What is the 2027 conforming loan limit in {o["county"]}?', f'{o["limit"]} for a one-unit home, according to FHFA.'),
            (f'Who are the loan officers in {o["city"]}?', join([f'{LOS[k]["name"]} (NMLS #{LOS[k]["nmls"]})' for k in staff]) + '.')]
     main = ''.join(f'<h2>{esc(h)}</h2>{md(t)}' for h, t in o['local']) + lo_cards(staff, f'Loan officers in {o["city"]}') + faq_html(faq)
     q = re.sub(r'[ ,.]+', '+', f'{o["street"]} {o["city"]} {o["st"]} {o["zip"]}')
-    side = f'<h2>Visit</h2><dl class="pg-facts"><div><dt>Address</dt><dd>{o["street"]}<br>{o["city"]}, {o["st"]} {o["zip"]}</dd></div>' + ('<div><dt>Hours</dt><dd>Mon to Fri, 8am to 5pm</dd></div>' if slug == 'carlsbad-ca' else '') + f'<div><dt>Main line</dt><dd><a href="tel:+17605393335">760-539-3335</a></dd></div><div><dt>2027 loan limit</dt><dd>{o["limit"]}, one unit</dd></div></dl><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">Get directions</a><h2>Other offices</h2>' + links([(f'/locations/{s}/', f'{x["city"]}, {x["st"]}') for s, x in OFFICES.items() if s != slug])
+    side = f'<h2>Visit</h2><dl class="pg-facts"><div><dt>Address</dt><dd>{o["street"]}<br>{o["city"]}, {o["st"]} {o["zip"]}</dd></div>' + ('<div><dt>Hours</dt><dd>Mon to Fri, 8am to 5pm</dd></div>' if slug == 'carlsbad-ca' else '') + f'<div><dt>2027 loan limit</dt><dd>{o["limit"]}, one unit</dd></div></dl><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">Get directions</a><h2>Other offices</h2>' + links([(f'/locations/{s}/', f'{x["city"]}, {x["st"]}') for s, x in OFFICES.items() if s != slug])
     write(f'/locations/{slug}/', title=f'Mortgage Lender in {o["city"]}, {o["st"]}', name=f'{o["city"]}, {o["st"]}', h1=f'Mortgage loans in {o["city"]}, {o["state"]}',
       desc=f'The Way Home Group at Fairway Home Mortgage in {o["city"]}, {o["st"]}: {len(staff)} local loan officer{"s" if len(staff) > 1 else ""}, purchase, refinance, VA, FHA and jumbo loans. 2027 limit: {o["limit"]}.',
       answer=o['intro'], main=main, side=side, ld=[office_ld(slug), faq_ld(faq)])
@@ -321,7 +321,7 @@ GROUPS = [
 ]
 write('/faq/', title='Mortgage FAQ: Buying, VA Loans and Refinancing', name='FAQ', h1='Mortgage questions, answered',
   desc='Direct answers about down payments, credit scores, closing costs, VA loans, refinancing and working with The Way Home Group at Fairway Home Mortgage.',
-  answer='Short answers to what people ask us most, with links to the detail. If yours is not here, call 760-539-3335 and ask a person.',
+  answer='Short answers to what people ask us most, with links to the detail. If yours is not here, contact [any loan officer on the team](/team/).',
   main=''.join(f'<h2>{g}</h2><div class="pg-faq">' + ''.join(f'<h3>{esc(q)}</h3><p>{inline(a)}</p>' for q, a in f) + '</div>' for g, f in GROUPS),
   side=lo_cards(['sheri', 'chris', 'michela']) + '<h2>Guides</h2>' + links([(u, p['name']) for u, p in GUIDES]), ptype='FAQPage',
   ld=())
@@ -355,6 +355,6 @@ open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'# Search engines and AI assi
 sect = lambda t, pre: f'\n## {t}\n\n' + ''.join(f'- [{n}]({SITE}{u}): {d}\n' for u, n, d in URLS if u.startswith(pre))
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('''# The Way Home Group at Fairway Home Mortgage
 
-> A 23-person mortgage team led by Sheri Arnold (NMLS #311417) and Chris Catania (NMLS #971555), with offices in Carlsbad CA, Las Vegas NV, Loudon TN and Mountlake Terrace WA. Part of Fairway Independent Mortgage Corporation, NMLS #2289. Main line 760-539-3335.
+> A 23-person mortgage team led by Sheri Arnold (NMLS #311417) and Chris Catania (NMLS #971555), with offices in Carlsbad CA, Las Vegas NV, Loudon TN and Mountlake Terrace WA. Part of Fairway Independent Mortgage Corporation, NMLS #2289.
 ''' + sect('Loan programs', '/loans/') + '\n## Situations\n\n' + ''.join(f'- [{p["h1"]}]({SITE}{u}): {p["desc"]}\n' for u, p in TOPICS) + sect('Guides', '/guides/') + sect('Team', '/team/') + sect('Locations', '/locations/') + sect('FAQ', '/faq/') + sect('Tools', '/mortgage-calculator/'))
 print(len(URLS) + 1, 'indexable pages')
