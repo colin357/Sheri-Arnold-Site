@@ -257,12 +257,11 @@ for k, l in LOS.items():
     where = f'{n} states' if n > 4 else join(full)
     focus, urls = FOCUS[k]
     bio = [re.sub(r'\s*Licensed in 34 states, she', ' She', x) for x in p['bio']]   # the state list below is the current one
-    faq = [(f'What states is {l["name"]} licensed in?', f'{l["name"]} is licensed in {join(full)}.' + (' Applications for New York properties are not accepted through this site.' if 'NY' in l['states'] else '')),
-           (f'What is {l["name"]}\'s NMLS number?', f'{l["name"]}\'s NMLS number is {l["nmls"]}. Fairway\'s company NMLS number is 2289. You can verify both on [NMLS Consumer Access](https://www.nmlsconsumeraccess.org).'),
+    faq = [(f'What is {l["name"]}\'s NMLS number?', f'{l["name"]}\'s NMLS number is {l["nmls"]}. Fairway\'s company NMLS number is 2289. You can verify both on [NMLS Consumer Access](https://www.nmlsconsumeraccess.org).'),
            (f'How do I start a mortgage application with {first}?', f'Use the Apply with {first} button on this page, or call {l["phone"]}.')]
     main = (f'<h2>About {first}</h2>' + ''.join(f'<p>{x}</p>' for x in bio) if bio else '')
     main += f'<h2>What {first} can help with</h2><p>{first} works with clients on {focus}.</p>' + links([(u, NAMES[u]) for u in urls])
-    main += f'<h2>Where {first} is licensed</h2><ul class="pg-states">' + ''.join(f'<li>{s}</li>' for s in full) + '</ul><p>Buying somewhere else? <a href="/team/">Another loan officer on the team</a> may be licensed there.</p>' + faq_html(faq)
+    main += f'<h2>Where {first} is licensed</h2><ul class="pg-states">' + ''.join(f'<li>{s}</li>' for s in full) + '</ul>' + ('<p>Applications for New York properties are not accepted through this site.</p>' if 'NY' in l['states'] else '') + '<p>Buying somewhere else? <a href="/team/">Another loan officer on the team</a> may be licensed there.</p>' + faq_html(faq)
     side = f'<h2>Contact {first}</h2><dl class="pg-facts"><div><dt>Phone</dt><dd><a href="tel:+1{l["phone"].replace("-", "")}">{l["phone"]}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{l["email"]}">{l["email"].replace("@", "<wbr>@")}</a></dd></div><div><dt>Office</dt><dd><a href="/locations/{office_of(p)}/">{o["street"]}, {o["city"]}, {o["st"]} {o["zip"]}</a></dd></div><div><dt>NMLS</dt><dd>#{l["nmls"]}</dd></div></dl>'
     side += lo_cards([x for x in LOS if x != k and office_of(BY[x]) == office_of(p)][:3] or ['sheri', 'chris'], 'Also on the team')
     write(f'/team/{l["slug"]}/', title=f'{l["name"]}, Mortgage Loan Officer in {o["city"]}, {o["st"]}', name=l['name'], h1=l['name'],
