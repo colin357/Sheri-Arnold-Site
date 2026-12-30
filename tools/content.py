@@ -24,6 +24,11 @@ SRC = {
  'fnma': ('Fannie Mae: Eligibility matrix', 'https://singlefamily.fanniemae.com/media/47926/display'),
  'fnmares': ('Fannie Mae: Minimum reserve requirements', 'https://selling-guide.fanniemae.com/sel/b3-4.1-01/minimum-reserve-requirements'),
  'fnmarent': ('Fannie Mae: Rental income', 'https://guide-selling.fanniemae.com/sel/b3-3.8-02/rental-income-subject-property'),
+ 'fwotc': ('Fairway: Construction loans', 'https://www.fairway.com/mortgage-loan-products/construction-loans'),
+ 'fwdscr': ('Fairway: Home Investor Advantage (DSCR loans)', 'https://www.fairway.com/mortgage-loan-products/dscr-loan'),
+ 'fwbank': ('Fairway: Bank statement loans', 'https://www.fairway.com/mortgage-loan-products/bank-statement-loan'),
+ 'fwnonqm': ('Fairway: Non-QM lending announcement, July 2026', 'https://www.fairway.com/press-release/fairway-home-mortgage-expands-access-to-homeownership-with-best-in-class-non-qm-lending-solutions'),
+ 'qm': ('CFPB: What is a Qualified Mortgage?', 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-qualified-mortgage-en-1789/'),
  'nmls': ('NMLS Consumer Access: Fairway, NMLS #2289', 'https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/2289'),
 }
 
@@ -33,6 +38,9 @@ USDA_NOTE = 'The Way Home Group and Fairway are not affiliated with, or endorsed
 HECM_NOTE = 'Fairway is not affiliated with any government agencies. These materials are not from HUD or FHA and were not approved by HUD or a government agency. Reverse mortgage borrowers are required to obtain an eligibility certificate by receiving counseling sessions with a HUD-approved agency. Youngest borrower must be at least 62 years old. Your monthly reverse mortgage advances may affect your eligibility for some other programs. At the conclusion of the term of the reverse mortgage loan contract, some or all of the equity in the property that is the subject of the reverse mortgage no longer belongs to you and you may need to sell or transfer the property to repay the proceeds of the reverse mortgage with interest from your assets. We will charge an origination fee, a mortgage insurance premium, closing costs or servicing fees for the reverse mortgage, all or any of which we will add to the balance of the reverse mortgage loan. The balance of the reverse mortgage loan grows over time and interest will be charged on the outstanding loan balance. You retain title to the property that is the subject of the reverse mortgage until you sell or transfer the property and you are therefore responsible for paying property taxes, insurance, and maintenance and related taxes. Failing to pay these amounts may cause the reverse mortgage loan to become due immediately and may subject the property to a tax lien or other encumbrance or to possible foreclosure. Interest on reverse mortgage is not deductible to your income tax return until you repay all or part of the reverse mortgage loan. This is not an offer to enter into an agreement. Not all customers will qualify. Information, rates and programs are subject to change without notice. All products are subject to credit and property approval. Other restrictions and limitations may apply. Equal Housing Opportunity.'
 
 # url -> page. goal preselects the first step of the apply flow. los are featured loan officers.
+PROGRAM_NOTE = 'Product availability varies by state and situation. All loans are subject to credit approval and collateral review. Program terms can change without notice.'
+NONQM = '''A Qualified Mortgage meets federal standards on loan features, fees and how income is verified. Non-QM loans fall outside those standards. They are still fully underwritten, and the lender still has to see that you can repay. Terms and pricing can differ from a standard loan, so compare the full cost.'''
+
 PAGES = {}
 def page(url, **k): PAGES[url] = k
 
@@ -242,6 +250,83 @@ page('/loans/renovation-203k/', kind='loan', name='Renovation (203k)', goal='nex
  ('Can I use a 203(k) on a home I already own?','Yes, as a refinance that includes the renovation cost.')],
  src='203k fha27', note=FHA_NOTE)
 
+page('/loans/one-time-close-construction/', kind='loan', name='One-Time Close Construction', goal='next', los='sheri chris michela',
+ title='One-Time Close Construction Loans: How They Work', h1='One-time close construction loans',
+ desc='Finance the build and the permanent mortgage with a single closing. How draws, interest-only payments, builder approval and conversion work.',
+ answer='A one-time close construction loan combines the cost of building a home and your permanent mortgage into one loan with one closing. You close before work begins, make interest-only payments on the money released during the build, and the loan converts to your permanent mortgage when the home is finished.',
+ facts=[('Closings','One, before work begins'),('Loan types','FHA, VA or conventional, if you qualify'),('During the build','Interest-only payments on funds released'),('Home types','Site-built, modular and eligible manufactured homes')],
+ body=[('How does a one-time close loan work?','''1. Get pre-approved and set a total budget for the land and the build.
+2. Choose a builder, who applies for approval with Fairway.
+3. We review the plans, specifications and budget before closing.
+4. You close once, before work begins.
+5. Your builder is paid in stages, called draws, as inspections confirm progress.
+6. When the home is finished and has its Certificate of Occupancy, the loan converts to your permanent mortgage.'''),
+ ('What do I pay during construction?','''Interest only, and only on the money that has been released so far. Payments start small and rise as more of the budget is drawn. Plan for this alongside your current rent or mortgage, because you may be paying both until you move in.'''),
+ ('One-time close or a renovation loan?','''| | One-time close | [203(k) renovation](/loans/renovation-203k/) |
+| Best for | Building a new home | Repairing or updating an existing home |
+| Closings | One | One |
+| Contractor paid | In draws, after inspections | In stages, as work is completed |'''),
+ ('What can slow a build down?','''Late changes are a common cause. Change orders have to be submitted before the work starts, and they can affect your budget. Settle the plans early and keep some savings aside for surprises.''')],
+ faq=[('Can I use land I already own?','Often, yes. The value of your land may count toward the funds you need to bring to closing.'),
+ ('Can I use a VA loan to build a home?','It is one of the options for those who qualify. See [VA loans](/loans/va/) for eligibility, and ask us about current construction terms.'),
+ ('Can I choose my own builder?','Yes, but the builder needs to be approved, with a license and insurance where required.'),
+ ('How much do I need to put down?','It depends on the loan type, your qualifications and any land you own. Ask a loan officer for the numbers on your project.')],
+ src='fwotc', note=PROGRAM_NOTE + ' ' + VA_NOTE.replace('the U.S. Department of Veterans Affairs', 'HUD, FHA, the U.S. Department of Veterans Affairs'))
+
+page('/loans/dscr/', kind='loan', name='DSCR Loans', goal='invest', los='sheri chris michael',
+ title='DSCR Loans for Rental Property Investors', h1='DSCR loans for investors',
+ desc='Qualify for a rental property loan based mainly on the rent instead of your personal income. How the DSCR ratio works, with an example.',
+ answer='A DSCR loan lets real estate investors qualify based mainly on whether a property\'s rent can cover its monthly payment, instead of on personal income. Tax returns, W-2s and pay stubs may not be required. DSCR stands for debt service coverage ratio. Fairway calls its version Home Investor Advantage.',
+ facts=[('Best for','Rental and investment property'),('Qualifies on','Rental income compared with the payment'),('Minimum ratio','0.75 to 1.25, depending on the option'),('Loan category','Non-QM'),('LLC ownership','Allowed on some options')],
+ body=[('How is the DSCR ratio calculated?','''Divide the monthly rent by the full monthly housing payment. A ratio of 1.00 means the rent just covers the payment.
+
+| | Example A | Example B |
+| Monthly rent | $3,000 | $3,000 |
+| Monthly payment | $2,500 | $3,200 |
+| Ratio | 1.20 | About 0.94 |
+
+These are illustrations, not quotes. Fairway currently offers options with minimum ratios from 0.75 to 1.25, so a property below 1.00 is not automatically ruled out.'''),
+ ('What do lenders still check?','''- Your credit
+- Savings left after closing, often called reserves
+- A lease or an estimate of market rent
+- An appraisal that confirms the value and what the home could rent for
+
+Down payment and credit requirements depend on the loan amount, the property and the transaction.'''),
+ ('DSCR or a conventional investment loan?','''A conventional loan uses your personal income and may cost less if you qualify easily. A DSCR loan can help if you are self-employed, or if your tax returns do not show the income you need. We can compare both. See [investment property loans](/investment-property/).'''),
+ ('What does Non-QM mean?',NONQM)],
+ faq=[('Can I use a DSCR loan for a short-term rental?','Often, yes. Eligible short-term rentals, including homes listed on rental platforms, may qualify. Some options have added restrictions.'),
+ ('Can I buy the property in an LLC?','Some options allow it. Tell us before you write the offer.'),
+ ('Can I refinance a rental I already own?','Yes, DSCR loans can be used to refinance an existing rental.'),
+ ('Can I use a DSCR loan for the home I live in?','No. These loans are for investment property. If you are self-employed and buying a home to live in, look at [bank statement loans](/loans/bank-statement/).')],
+ src='fwdscr fwnonqm qm', note=PROGRAM_NOTE)
+
+page('/loans/bank-statement/', kind='loan', name='Bank Statement Loans', goal='next', los='sheri chris leonard',
+ title='Bank Statement Loans for Self-Employed Borrowers', h1='Bank statement loans',
+ desc='How self-employed borrowers can use bank deposits to show income for a mortgage, who it fits, what lenders look for and how it differs from a standard loan.',
+ answer='A bank statement loan uses deposits in your bank accounts to show income, instead of relying only on tax returns. It is made for business owners, freelancers and contractors whose write-offs lower their taxable income. Expect a larger down payment than you would need with a standard loan.',
+ facts=[('Best for','Self-employed borrowers'),('Income shown by','Personal or business bank statements'),('Tax returns','Not required on some programs'),('Down payment','Usually larger than a standard loan'),('Loan category','Non-QM')],
+ body=[('Who is a bank statement loan for?','''- Business owners with large write-offs
+- Freelancers and contractors
+- Self-employed investors buying or refinancing property
+
+You will need a history of self-employment that shows the business has been running steadily.'''),
+ ('How does it compare with a standard loan?','''| | Bank statement loan | Standard loan |
+| Income shown by | Bank deposits | Tax returns, W-2s and pay stubs |
+| Down payment | Usually larger | As low as 3% for some buyers |
+| Often fits | Income that tax returns understate | Income that is easy to document |
+
+If your tax returns already support the loan you need, a standard loan may cost less. We will check that first. See [self-employed borrowers](/loans/self-employed/).'''),
+ ('What should I have ready?','''- Complete statements, with every page. The number of months, and whether personal or business accounts count, depends on the program.
+- Proof that your business is active
+- An explanation for any large or unusual deposits
+- Statements for the money you will use for the down payment and reserves'''),
+ ('Are there other ways to show income?','''Yes. Fairway also offers Non-QM loans that use 1099s, or that count savings and investments as income, known as asset depletion. Investors can look at [DSCR loans](/loans/dscr/), which qualify mainly on the rent.'''),
+ ('What does Non-QM mean?',NONQM)],
+ faq=[('Do I need to provide tax returns?','Some programs let eligible borrowers qualify without them.'),
+ ('What credit score do I need?','It varies by program. Ask a loan officer to review your full picture.'),
+ ('Do all of my deposits count as income?','Not always. Transfers between your own accounts and one-time deposits generally are not income, so keep records that explain them.')],
+ src='fwbank fwnonqm qm', note=PROGRAM_NOTE)
+
 page('/loans/reverse-mortgage/', kind='loan', name='Reverse Mortgage', goal='retire', los='cathy michela sheri',
  title='Reverse Mortgage (HECM): How It Works and 2027 Limit', h1='Reverse mortgages',
  desc='How a reverse mortgage works for homeowners 62 and older, what you still have to pay, when the loan comes due, and the 2027 HECM limit of $1,283,100.',
@@ -339,6 +424,7 @@ Occupancy has to be truthful. Saying you will live in a home when you will not i
  ('Second home or investment property?','''A second home is one you use yourself for part of the year. An investment property is mainly for rent. They have different down payment and pricing rules, so tell us how you plan to use it from the start.''')],
  faq=[('How many financed properties can I have?','Conventional rules generally allow up to ten for an investment property, with reserve requirements that increase as you add more.'),
  ('Can I buy a rental in another state?','Yes. We are licensed in many states, and we match you with a loan officer licensed where the property is.'),
+ ('Can I qualify on the rent instead of my own income?','Possibly. A [DSCR loan](/loans/dscr/) looks mainly at whether the rent can cover the payment.'),
  ('Can I use projected short-term rental income?','Sometimes. The rules vary by loan type and need documentation, so raise it early.')],
  src='fnma fnmares fnmarent')
 

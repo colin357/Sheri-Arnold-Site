@@ -194,7 +194,7 @@ for url, p in PAGES.items():
 # ---------- hubs ----------
 def rows(items): return '<ul class="pg-rows">' + ''.join(f'<li><a href="{u}"><b>{esc(n)}</b><span>{esc(d)}</span></a></li>' for u, n, d in items) + '</ul>'
 write('/loans/', title='Mortgage Loan Programs Compared', name='Loan programs', h1='Mortgage loan programs',
-  desc='Compare nine mortgage options side by side: fixed, adjustable, VA, FHA, USDA, jumbo, renovation and reverse loans, with down payments and who each one fits.',
+  desc='Compare twelve mortgage options side by side: fixed, adjustable, VA, FHA, USDA, jumbo, renovation, construction, DSCR, bank statement and reverse loans, with down payments and who each one fits.',
   answer='The right mortgage depends on your down payment, credit, military service, the property and how long you plan to stay. Eligible veterans often start with VA, buyers with smaller savings with FHA or a 3% down conventional loan, and long-term owners with a 30-year fixed.',
   main='<h2>Which loan fits which situation?</h2>' + md('''| Loan | Minimum down payment | Often fits |
 | [30-year fixed](/loans/30-year-fixed/) | 3% for eligible buyers | A stable, predictable budget |
@@ -205,6 +205,9 @@ write('/loans/', title='Mortgage Loan Programs Compared', name='Loan programs', 
 | [USDA](/loans/usda/) | None | Eligible rural and suburban areas |
 | [Jumbo](/loans/jumbo/) | Varies by lender | Loans above the county limit |
 | [Renovation 203(k)](/loans/renovation-203k/) | 3.5% with a 580+ score | Buying a home that needs work |
+| [One-time close construction](/loans/one-time-close-construction/) | Varies by loan type | Building a new home |
+| [DSCR](/loans/dscr/) | Varies by program | Rental property investors |
+| [Bank statement](/loans/bank-statement/) | Usually larger than a standard loan | Self-employed borrowers |
 | [Reverse mortgage](/loans/reverse-mortgage/) | Not applicable | Homeowners 62 and older |''')
   + '<h2>Read about each program</h2>' + rows([(u, p['name'], p['desc']) for u, p in LOANS]) + '<h2>Start with your situation</h2>' + rows([(u, p['name'], p['desc']) for u, p in TOPICS]),
   side=lo_cards(['sheri', 'chris', 'michela']) + '<h2>Useful next steps</h2>' + links([('/mortgage-calculator/', 'Mortgage calculator'), ('/guides/mortgage-pre-approval-checklist/', 'Pre-approval checklist'), ('/faq/', 'Common questions')]),
