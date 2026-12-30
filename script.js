@@ -311,7 +311,7 @@
   }));
   $$('.ap-goal', ap).forEach(b => b.addEventListener('click', () => {
     goal = b.dataset.goal;
-    goalText = b.textContent;
+    goalText = b.dataset.label || b.textContent;
     $$('.ap-goal', ap).forEach(x => x.classList.toggle('is-on', x === b));
     showLos();
     apStep(2);
