@@ -220,7 +220,7 @@ def person_ld(k, full=False):
     if k in LOS:
         u = f'{SITE}/team/{LOS[k]["slug"]}/'; d.update({'@id': u + '#person', 'url': u})
         if full: d.update(telephone='+1-' + LOS[k]['phone'], email=LOS[k]['email'], identifier={'@type': 'PropertyValue', 'propertyID': 'NMLS', 'value': LOS[k]['nmls']},
-            areaServed=[{'@type': 'State', 'name': STATES[s]} for s in LOS[k]['states']],
+            areaServed=[{'@type': 'State', 'name': STATES[s]} for s in LOS[k]['states'] if s != 'NY'],
             sameAs=[f'https://www.fairway.com/lo/{LOS[k]["fslug"]}-{LOS[k]["nmls"]}'] + (['https://www.linkedin.com/in/sheri-arnold-rates', 'https://www.facebook.com/SheriArnoldRates', 'https://www.instagram.com/SherBearArnold', 'https://twitter.com/SheriArnoldMtgs', 'https://www.experience.com/reviews/sheri-arnold'] if k == 'sheri' else []))
     return d
 for k, l in LOS.items(): l['fslug'] = l['slug']
@@ -257,7 +257,7 @@ for k, l in LOS.items():
     where = f'{n} states' if n > 4 else join(full)
     focus, urls = FOCUS[k]
     bio = [re.sub(r'\s*Licensed in 34 states, she', ' She', x) for x in p['bio']]   # the state list below is the current one
-    faq = [(f'What states is {l["name"]} licensed in?', f'{l["name"]} is licensed in {join(full)}.' + (' Applications for New York properties are not accepted through this site.' if k == 'sheri' else '')),
+    faq = [(f'What states is {l["name"]} licensed in?', f'{l["name"]} is licensed in {join(full)}.' + (' Applications for New York properties are not accepted through this site.' if 'NY' in l['states'] else '')),
            (f'What is {l["name"]}\'s NMLS number?', f'{l["name"]}\'s NMLS number is {l["nmls"]}. Fairway\'s company NMLS number is 2289. You can verify both on [NMLS Consumer Access](https://www.nmlsconsumeraccess.org).'),
            (f'How do I start a mortgage application with {first}?', f'Use the Apply with {first} button on this page, or call {l["phone"]}.')]
     main = (f'<h2>About {first}</h2>' + ''.join(f'<p>{x}</p>' for x in bio) if bio else '')

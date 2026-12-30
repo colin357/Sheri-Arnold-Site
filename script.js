@@ -292,6 +292,11 @@
     $('#apFirst').textContent = first;
     $('#apVa').hidden = goal !== 'va';
     $('#apGo').href = d.url;
+    // footer disclosure: no New York applications through this site, so New York gets Sheri's contact details instead
+    const ny = stateSel.value === 'NY';
+    $('#apOnline').hidden = ny;
+    $('#apNy').hidden = !ny;
+    $('#ap-h3').textContent = ny ? 'Talk with Sheri about New York.' : "You're ready to apply.";
     $('#apCall').href = `tel:+1${d.phone.replace(/-/g, '')}`;
     $('#apMail').href = `mailto:${d.email}?subject=${encodeURIComponent(`Mortgage question: ${goalText} (${place})`)}`;
     apStep(3);
