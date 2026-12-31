@@ -8,7 +8,7 @@ Page copy lives in tools/content.py.
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import PAGES, SRC, HECM_NOTE
-from team_faqs import TEAM_FAQS
+from team_faqs import TEAM_FAQS, SUPPORT, PROCESSORS, NO_PROCESSORS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.thewayhomegrp.com'
@@ -194,7 +194,7 @@ for url, p in PAGES.items():
 # ---------- hubs ----------
 def rows(items): return '<ul class="pg-rows">' + ''.join(f'<li><a href="{u}"><b>{esc(n)}</b><span>{esc(d)}</span></a></li>' for u, n, d in items) + '</ul>'
 write('/loans/', title='Mortgage Loan Programs Compared', name='Loan programs', h1='Mortgage loan programs',
-  desc='Compare nine mortgage options side by side: fixed, adjustable, VA, FHA, USDA, jumbo, renovation and reverse loans, with down payments and who each one fits.',
+  desc='Compare twelve mortgage options side by side: fixed, adjustable, VA, FHA, USDA, jumbo, renovation, construction, DSCR, bank statement and reverse loans, with down payments and who each one fits.',
   answer='The right mortgage depends on your down payment, credit, military service, the property and how long you plan to stay. Eligible veterans often start with VA, buyers with smaller savings with FHA or a 3% down conventional loan, and long-term owners with a 30-year fixed.',
   main='<h2>Which loan fits which situation?</h2>' + md('''| Loan | Minimum down payment | Often fits |
 | [30-year fixed](/loans/30-year-fixed/) | 3% for eligible buyers | A stable, predictable budget |
@@ -205,6 +205,9 @@ write('/loans/', title='Mortgage Loan Programs Compared', name='Loan programs', 
 | [USDA](/loans/usda/) | None | Eligible rural and suburban areas |
 | [Jumbo](/loans/jumbo/) | Varies by lender | Loans above the county limit |
 | [Renovation 203(k)](/loans/renovation-203k/) | 3.5% with a 580+ score | Buying a home that needs work |
+| [One-time close construction](/loans/one-time-close-construction/) | Varies by loan type | Building a new home |
+| [DSCR](/loans/dscr/) | Varies by program | Rental property investors |
+| [Bank statement](/loans/bank-statement/) | Usually larger than a standard loan | Self-employed borrowers |
 | [Reverse mortgage](/loans/reverse-mortgage/) | Not applicable | Homeowners 62 and older |''')
   + '<h2>Read about each program</h2>' + rows([(u, p['name'], p['desc']) for u, p in LOANS]) + '<h2>Start with your situation</h2>' + rows([(u, p['name'], p['desc']) for u, p in TOPICS]),
   side=lo_cards(['sheri', 'chris', 'michela']) + '<h2>Useful next steps</h2>' + links([('/mortgage-calculator/', 'Mortgage calculator'), ('/guides/mortgage-pre-approval-checklist/', 'Pre-approval checklist'), ('/faq/', 'Common questions')]),
@@ -253,6 +256,16 @@ FOCUS = {  # only what the person's title, bio or signature already says
 }
 NAMES = {u: p['name'] for u, p in PAGES.items()}
 def join(xs): return xs[0] if len(xs) == 1 else ' and '.join(xs) if len(xs) == 2 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+def crew_card(k):  # loan officers link to their profile, support staff to their phone
+    p = BY[k]; href, line = (f'/team/{LOS[k]["slug"]}/', f'NMLS #{LOS[k]["nmls"]}') if k in LOS else (p['tel'], (f'NMLS #{p["nmls"]} · ' if p['nmls'] else '') + p['phone'])
+    return f'<li><a href="{href}"><img src="/assets/team-{k}.jpg" alt="" width="64" height="80" loading="lazy"><span><b>{esc(p["name"])}</b>{esc(p["role"])}<br>{line}</span></a></li>'
+def crew_html(k, first):
+    team, procs = SUPPORT.get(k, []), [] if k in NO_PROCESSORS else PROCESSORS
+    if not team and not procs: return ''
+    out = f'<h2>Who works with {first}</h2>'
+    if team: out += '<ul class="pg-los">' + ''.join(map(crew_card, team)) + '</ul>'
+    if procs: out += ('<h3>Processing</h3>' if team else '') + '<p>These are the people who move your file from application to closing.</p><ul class="pg-los">' + ''.join(map(crew_card, procs)) + '</ul>'
+    return out
 for k, l in LOS.items():
     p, o = BY[k], OFFICES[office_of(BY[k])]; first = l['name'].split()[0]; full = sorted(STATES[s] for s in l['states']); n = len(full)
     where = f'{n} states' if n > 4 else join(full)
@@ -263,9 +276,9 @@ for k, l in LOS.items():
            (f'How can I verify {first}\'s license?', f'Search NMLS #{l["nmls"]} on [NMLS Consumer Access](https://www.nmlsconsumeraccess.org). You can look up Fairway there too, under company NMLS #2289.')]
     main = (f'<h2>About {first}</h2>' + ''.join(f'<p>{x}</p>' for x in bio) if bio else '')
     main += f'<h2>What {first} can help with</h2><p>{first} works with clients on {focus}.</p>' + links([(u, NAMES[u]) for u in urls])
-    main += f'<h2>Where {first} is licensed</h2><ul class="pg-states">' + ''.join(f'<li>{s}</li>' for s in full) + '</ul>' + ('<p>Applications for New York properties are not accepted through this site.</p>' if 'NY' in l['states'] else '') + '<p>Buying somewhere else? <a href="/team/">Another loan officer on the team</a> may be licensed there.</p>' + faq_html(faq) + (f'<p class="pg-note">{HECM_NOTE}</p>' if '/loans/reverse-mortgage/' in urls else '')
+    main += f'<h2>Where {first} is licensed</h2><ul class="pg-states">' + ''.join(f'<li>{s}</li>' for s in full) + '</ul>' + ('<p>Applications for New York properties are not accepted through this site.</p>' if 'NY' in l['states'] else '') + '<p>Buying somewhere else? <a href="/team/">Another loan officer on the team</a> may be licensed there.</p>' + crew_html(k, first) + faq_html(faq) + (f'<p class="pg-note">{HECM_NOTE}</p>' if '/loans/reverse-mortgage/' in urls else '')
     side = f'<h2>Contact {first}</h2><dl class="pg-facts"><div><dt>Phone</dt><dd><a href="tel:+1{l["phone"].replace("-", "")}">{l["phone"]}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{l["email"]}">{l["email"].replace("@", "<wbr>@")}</a></dd></div><div><dt>Office</dt><dd><a href="/locations/{office_of(p)}/">{o["street"]}, {o["city"]}, {o["st"]} {o["zip"]}</a></dd></div><div><dt>NMLS</dt><dd>#{l["nmls"]}</dd></div></dl>'
-    side += lo_cards([x for x in LOS if x != k and office_of(BY[x]) == office_of(p)][:3] or ['sheri', 'chris'], 'Also on the team')
+    side += lo_cards([x for x in LOS if x != k and x not in SUPPORT.get(k, []) and office_of(BY[x]) == office_of(p)][:3] or ['sheri', 'chris'], 'Also on the team')
     write(f'/team/{l["slug"]}/', title=f'{l["name"]}, Mortgage Loan Officer in {o["city"]}, {o["st"]}', name=l['name'], h1=l['name'],
       desc=f'{l["name"]}, {p["role"]} at Fairway Home Mortgage in {o["city"]}, {o["st"]}. NMLS #{l["nmls"]}. Licensed in {where}. Call {l["phone"]}.',
       answer=f'{l["name"]} (NMLS #{l["nmls"]}) is {"an" if p["role"][0] in "AEIOU" else "a"} {p["role"]} with The Way Home Group at Fairway Home Mortgage in {o["city"]}, {o["state"]}. {first} is licensed in {where} and helps clients with {focus}.',
