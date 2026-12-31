@@ -1,4 +1,4 @@
-"""Common questions for each loan officer's page, keyed like FOCUS in build.py.
+"""Common questions and support team for each loan officer's page, keyed like FOCUS in build.py.
 
 Only use facts already on the site: the person's bio or title, their office, and the loan and guide pages.
 Leave out licensed states, phone and email, because each page already lists them.
@@ -88,3 +88,15 @@ TEAM_FAQS = {
   ('How soon can I refinance after buying?', 'It depends on the loan. Many conventional rate-and-term refinances have no long wait. Cash-out, FHA and VA refinances usually do. See [refinancing](/refinance/).'),
  ],
 }
+
+# Who works with each loan officer, from the team's own list (December 2026). Keys match the bio ids in index.html.
+_VEGAS = ['kelly', 'tatiana']
+PROCESSORS = ['judy', 'colleen', 'claire', 'juana', 'wyatt']
+SUPPORT = {  # everyone here also gets PROCESSORS, except the pages in NO_PROCESSORS
+ 'sheri': ['amy', 'ashley', 'josh'],
+ 'chris': ['natasha', 'josh'],
+ 'michael': _VEGAS, 'haley': _VEGAS, 'tommy': _VEGAS,
+ 'cathy': ['sheri', 'amy', 'ashley'],
+ 'ashley': ['sheri', 'cathy'],
+}
+NO_PROCESSORS = {'cathy', 'ashley'}   # the list names no processors for them
