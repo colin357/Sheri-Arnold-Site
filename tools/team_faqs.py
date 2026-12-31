@@ -92,11 +92,10 @@ TEAM_FAQS = {
 # Who works with each loan officer, from the team's own list (December 2026). Keys match the bio ids in index.html.
 _VEGAS = ['kelly', 'tatiana']
 PROCESSORS = ['judy', 'colleen', 'claire', 'juana', 'wyatt']
-SUPPORT = {  # everyone here also gets PROCESSORS, except the pages in NO_PROCESSORS
+SUPPORT = {  # loan officers also get PROCESSORS, except the pages in NO_PROCESSORS
  'sheri': ['amy', 'ashley', 'josh'],
  'chris': ['natasha', 'josh'],
  'michael': _VEGAS, 'haley': _VEGAS, 'tommy': _VEGAS,
  'cathy': ['sheri', 'amy', 'ashley'],
- 'ashley': ['sheri', 'cathy'],
 }
-NO_PROCESSORS = {'cathy', 'ashley'}   # the list names no processors for them
+NO_PROCESSORS = {'cathy', 'ashley'}   # the list names none for Cathy and has no entry for Ashley, whose page skips the section

@@ -261,6 +261,7 @@ def crew_card(k):  # loan officers link to their profile, support staff to their
     return f'<li><a href="{href}"><img src="/assets/team-{k}.jpg" alt="" width="64" height="80" loading="lazy"><span><b>{esc(p["name"])}</b>{esc(p["role"])}<br>{line}</span></a></li>'
 def crew_html(k, first):
     team, procs = SUPPORT.get(k, []), [] if k in NO_PROCESSORS else PROCESSORS
+    if not team and not procs: return ''
     out = f'<h2>Who works with {first}</h2>'
     if team: out += '<ul class="pg-los">' + ''.join(map(crew_card, team)) + '</ul>'
     if procs: out += ('<h3>Processing</h3>' if team else '') + '<p>These are the people who move your file from application to closing.</p><ul class="pg-los">' + ''.join(map(crew_card, procs)) + '</ul>'
